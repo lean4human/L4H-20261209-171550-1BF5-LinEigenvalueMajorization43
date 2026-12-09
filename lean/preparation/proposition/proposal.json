@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge1$, every pair of complex $n\\times n$ positive semidefinite matrices $A,B$, and every real $p>0$, the eigenvalue lists satisfy",
+      "id": "domain-and-hypotheses",
+      "lean_fragment": "  ∀ n : ℕ, ∀ A B : Matrix (Fin n) (Fin n) ℂ, A.PosSemidef → B.PosSemidef → ∀ p : ℝ, 0 < p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a complex matrix $X$, let $|X|=(X^*X)^{1/2}$, the positive semidefinite square root. Real powers of $|X|$ are spectral powers. For a Hermitian matrix $M$, the list $\\lambda(M)$ gives its eigenvalues in nonincreasing order, with multiplicity.",
+      "id": "absolute-value-and-powers",
+      "lean_fragment": "      (LinConjecture43.eigDesc (A ^ 2 + cfc (fun x : ℝ => x ^ p) (CFC.sqrt ((B * A)ᴴ * (B * A)))))\n      (LinConjecture43.eigDesc (A ^ 2 + cfc (fun x : ℝ => x ^ p) (CFC.sqrt ((A * B)ᴴ * (A * B)))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a complex matrix $X$, let $|X|=(X^*X)^{1/2}$, the positive semidefinite square root. Real powers of $|X|$ are spectral powers. For a Hermitian matrix $M$, the list $\\lambda(M)$ gives its eigenvalues in nonincreasing order, with multiplicity.",
+      "id": "ordered-eigenvalue-lists",
+      "lean_fragment": "noncomputable def LinConjecture43.eigDesc {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) : List ℝ :=\n  if h : M.IsHermitian then (List.ofFn h.eigenvalues).mergeSort (fun a b => decide (b ≤ a)) else []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For two nonincreasing lists $x,y\\in\\mathbb{R}^n$, the relation $x\\succ y$ means\n$$\n\\sum_{i=1}^k x_i\\ge\\sum_{i=1}^k y_i\\quad(1\\le k\\le n),\n\\qquad",
+      "id": "prefix-sum-inequalities",
+      "lean_fragment": "  (∀ k : ℕ, 1 ≤ k → k ≤ x.length → (y.take k).sum ≤ (x.take k).sum) ∧ x.sum = y.sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{i=1}^n x_i=\\sum_{i=1}^n y_i.",
+      "id": "equal-total-sums",
+      "lean_fragment": "  (∀ k : ℕ, 1 ≤ k → k ≤ x.length → (y.take k).sum ≤ (x.take k).sum) ∧ x.sum = y.sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge1$, every pair of complex $n\\times n$ positive semidefinite matrices $A,B$, and every real $p>0$, the eigenvalue lists satisfy\n$$\n\\lambda\\!\\left(A^2+|BA|^p\\right)\\succ\\lambda\\!\\left(A^2+|AB|^p\\right).\n$$",
+      "id": "ordered-majorization-conclusion",
+      "lean_fragment": "  ∀ n : ℕ, ∀ A B : Matrix (Fin n) (Fin n) ℂ, A.PosSemidef → B.PosSemidef → ∀ p : ℝ, 0 < p →\n    LinConjecture43.Majorizes\n      (LinConjecture43.eigDesc (A ^ 2 + cfc (fun x : ℝ => x ^ p) (CFC.sqrt ((B * A)ᴴ * (B * A)))))\n      (LinConjecture43.eigDesc (A ^ 2 + cfc (fun x : ℝ => x ^ p) (CFC.sqrt ((A * B)ᴴ * (A * B)))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target also includes the empty-matrix case $n=0$, in which both lists are empty and majorization holds.",
+      "id": "empty-dimension",
+      "lean_fragment": "noncomputable def LinConjecture43.eigDesc {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) : List ℝ :=\n  if h : M.IsHermitian then (List.ofFn h.eigenvalues).mergeSort (fun a b => decide (b ≤ a)) else []\n\n/-- Majorization of nonincreasing lists, including equality of their total sums. -/\ndef LinConjecture43.Majorizes (x y : List ℝ) : Prop :=\n  (∀ k : ℕ, 1 ≤ k → k ≤ x.length → (y.take k).sum ≤ (x.take k).sum) ∧ x.sum = y.sum\n\n/-- Lin's Conjecture 4.3 (arXiv:1604.04141v1, §4, p. 6). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ A B : Matrix (Fin n) (Fin n) ℂ, A.PosSemidef → B.PosSemidef → ∀ p : ℝ, 0 < p →\n    LinConjecture43.Majorizes\n      (LinConjecture43.eigDesc (A ^ 2 + cfc (fun x : ℝ => x ^ p) (CFC.sqrt ((B * A)ᴴ * (B * A)))))\n      (LinConjecture43.eigDesc (A ^ 2 + cfc (fun x : ℝ => x ^ p) (CFC.sqrt ((A * B)ᴴ * (A * B)))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b955ab64067c6fbccad417723e73fe68567e7614",
+  "reading": {
+    "en": {
+      "contribution": "The target records the full conjecture for complex positive semidefinite matrices, with its BA-to-AB direction, descending lists and equality of total sums.",
+      "credit": "Minghua Lin posed Conjecture 4.3 in the 2016 arXiv version, published in 2017. The Omega Institute’s TrureTuring formalization refutes it using dimension three and exponent four.",
+      "motivation": "In a paper motivated by diffusion tensor imaging, Lin asked whether the proposed determinant comparison admits a corresponding ordinary eigenvalue majorization for all positive exponents.",
+      "statement": "For every integer $n\\ge1$, every pair of complex $n\\times n$ positive semidefinite matrices $A,B$, and every real $p>0$, the eigenvalue lists satisfy\n$$\n\\lambda\\!\\left(A^2+|BA|^p\\right)\\succ\\lambda\\!\\left(A^2+|AB|^p\\right).\n$$",
+      "title": "Lin’s Conjecture 4.3 on eigenvalue majorization for positive semidefinite matrices"
+    },
+    "zh": {
+      "contribution": "冻结命题保留同阶复半正定矩阵、全体正实数指数、从 BA 一侧到 AB 一侧的主序方向、特征值降序以及总和相等。",
+      "credit": "Minghua Lin 在 2016 年的预印本提出猜想 4.3，期刊版发表于 2017 年。The Omega Institute 的 TrureTuring 以三阶矩阵和指数四给出形式化否证。",
+      "motivation": "Lin 在研究由扩散张量成像引出的行列式比较时提出，对所有正实数指数是否都成立相应的特征值主序。",
+      "statement": "对每个整数 $n\\ge1$、任意一对 $n\\times n$ 复半正定矩阵 $A,B$ 以及任意实数 $p>0$，下列特征值主序关系成立\n$$\n\\lambda\\!\\left(A^2+|BA|^p\\right)\\succ\\lambda\\!\\left(A^2+|AB|^p\\right).\n$$",
+      "title": "Lin 的半正定矩阵特征值主序猜想 4.3"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171550-1BF5-LinEigenvalueMajorization43",
+  "review_scope": {
+    "boundary_cases": "Zero spectral values are admitted for positive exponents. The zero-size case has empty lists and equal zero totals, and size one uses its only prefix.",
+    "correspondence": {
+      "conclusion": "The descending spectrum of A squared plus the pth power of the absolute value of BA majorizes the corresponding spectrum for AB, with equality of totals.",
+      "correspondence": "The frozen Lean target encodes the manuscript’s common matrix size, two positivity assumptions, positive exponent, ordered CFC expressions, prefix comparisons and total equality.",
+      "definitions": "The target uses the positive square root of the conjugate transpose product, real spectral powers, descending Hermitian eigenvalue lists and ordinary majorization.",
+      "hypotheses": "Both complex square matrices have the same size and are positive semidefinite. The exponent is any strictly positive real number.",
+      "reviewer": "site-review-h8ZsZiDD8M1KqW6ZpfZatO3nkxJSw57AuOx0Jw2cL3c",
+      "scope": "The target covers the complete conjecture on page 6 with an equivalent extension to size zero. The neighboring determinant question and Conjecture 4.2 state separate claims.",
+      "source_statement": "Minghua Lin states Conjecture 4.3 in §4 on page 6 of arXiv:1604.04141v1, with the relevant definitions on pages 1 and 2."
+    },
+    "dependencies": "Target.lean imports Mathlib for finite complex matrices, Hermitian eigenvalues, positive semidefiniteness and continuous functional calculus.",
+    "domains": "Lean uses finite complex matrices indexed by Fin n, real exponents and real eigenvalue lists. It admits singular positive semidefinite matrices.",
+    "nonvacuity": "Identity and zero matrices give admissible positive-size assignments at p = 1. The fixed upstream witness gives admissible inputs in dimension three at p = 4.",
+    "preparer": "site-publication-b955ab64067c6fbccad417723e73fe68567e7614",
+    "reviewer": "site-review-h8ZsZiDD8M1KqW6ZpfZatO3nkxJSw57AuOx0Jw2cL3c",
+    "source_sha256": "0a3c3c72973e0560cf3fd54556efb142261cdfc1b4567e441a3e29118240245d",
+    "target_digest": "1ba21ad271f35453978e452cdbd3381cab0ef1a2c48dd51159d9f697fd3b09bd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Minghua Lin"
+    ],
+    "locator": "§4, Conjecture 4.3, p. 6 of arXiv:1604.04141v1.",
+    "path": "README.md",
+    "prior_credit": "Minghua Lin posed the conjecture. The Omega Institute’s TrureTuring project formally refuted the universal assertion using two positive semidefinite matrices in dimension 3 and exponent p = 4.",
+    "revision": "b955ab64067c6fbccad417723e73fe68567e7614",
+    "sha256": "0a3c3c72973e0560cf3fd54556efb142261cdfc1b4567e441a3e29118240245d"
+  },
+  "source_digest": "0a3c3c72973e0560cf3fd54556efb142261cdfc1b4567e441a3e29118240245d",
+  "sources": {
+    "README.md": {
+      "sha256": "0a3c3c72973e0560cf3fd54556efb142261cdfc1b4567e441a3e29118240245d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder MatrixOrder\n\n/-- The eigenvalues of a Hermitian matrix in nonincreasing order, with multiplicity.\nThe empty list is the totalization for non-Hermitian matrices. -/\nnoncomputable def LinConjecture43.eigDesc {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) : List ℝ :=\n  if h : M.IsHermitian then (List.ofFn h.eigenvalues).mergeSort (fun a b => decide (b ≤ a)) else []\n\n/-- Majorization of nonincreasing lists, including equality of their total sums. -/\ndef LinConjecture43.Majorizes (x y : List ℝ) : Prop :=\n  (∀ k : ℕ, 1 ≤ k → k ≤ x.length → (y.take k).sum ≤ (x.take k).sum) ∧ x.sum = y.sum\n\n/-- Lin's Conjecture 4.3 (arXiv:1604.04141v1, §4, p. 6). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ A B : Matrix (Fin n) (Fin n) ℂ, A.PosSemidef → B.PosSemidef → ∀ p : ℝ, 0 < p →\n    LinConjecture43.Majorizes\n      (LinConjecture43.eigDesc (A ^ 2 + cfc (fun x : ℝ => x ^ p) (CFC.sqrt ((B * A)ᴴ * (B * A)))))\n      (LinConjecture43.eigDesc (A ^ 2 + cfc (fun x : ℝ => x ^ p) (CFC.sqrt ((A * B)ᴴ * (A * B)))))\n",
+    "state": "preparing",
+    "target_digest": "1ba21ad271f35453978e452cdbd3381cab0ef1a2c48dd51159d9f697fd3b09bd"
+  },
+  "target_id": "proposition"
+}

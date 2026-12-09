@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Singular positive semidefinite matrices are admitted. The strict exponent bound excludes p = 0. The added size-zero branch is checked separately.",
+      "clause": "domain-and-hypotheses",
+      "conclusion": "For each admissible assignment, the consequence is ordinary majorization of the descending eigenvalue lists with BA as the first operand.",
+      "definitions": "Matrix (Fin n) (Fin n) ℂ represents square matrices of size n with complex entries. PosSemidef gives the matrix positivity condition.",
+      "dependencies": "Mathlib supplies the finite complex matrix carrier, its PosSemidef predicate and the real order.",
+      "hypotheses": "The two PosSemidef implications encode the two assumptions separately. The real inequality 0 < p gives exactly the strict exponent bound.",
+      "nonvacuity": "For every positive dimension, identity and zero matrices supply admissible choices. The exponent p = 1 is strictly positive.",
+      "quantifiers": "The paper asserts the comparison for arbitrary common size, arbitrary A and B and every positive real exponent. Lean binds n, A, B and p universally.",
+      "scope_and_credit": "These are the hypotheses set by Minghua Lin in §4, Conjecture 4.3, page 6 of arXiv:1604.04141v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero singular value contributes zero to the positive real spectral power. Both expressions therefore allow singular inputs.",
+      "clause": "absolute-value-and-powers",
+      "conclusion": "Each matrix square A ^ 2 is added to its respective absolute-value power, with B * A in the first matrix and A * B in the second.",
+      "definitions": "CFC.sqrt of Xᴴ * X takes the positive semidefinite square root. Applying real continuous functional calculus to x ↦ x ^ p gives its spectral power.",
+      "dependencies": "The definitions use Mathlib matrix multiplication, conjugate transpose, CFC.sqrt and real continuous functional calculus.",
+      "hypotheses": "Each product X is square. Its conjugate transpose product is positive semidefinite, and the positive real power is continuous on the nonnegative spectrum.",
+      "nonvacuity": "In positive size, A = B = I realizes absolute-value eigenvalues of one, and B = 0 realizes zero eigenvalues.",
+      "quantifiers": "Both product absolute values are raised to the same arbitrary real p > 0 in the underlying universal statement.",
+      "scope_and_credit": "The absolute-value convention comes from Lin’s §1, page 1. Conjecture 4.3 applies it to BA and AB.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues are retained, and any order among equal values yields the same list of values. The zero-size enumeration is empty.",
+      "clause": "ordered-eigenvalue-lists",
+      "conclusion": "Each eigDesc result lists n real eigenvalues in nonincreasing order and retains all multiplicities.",
+      "definitions": "List.ofFn h.eigenvalues enumerates the spectrum with multiplicity. mergeSort using decide (b ≤ a) arranges its values in nonincreasing order.",
+      "dependencies": "The Lean definition uses Mathlib’s IsHermitian.eigenvalues together with List.ofFn and List.mergeSort.",
+      "hypotheses": "A positive semidefinite A has a Hermitian square. Each matrix absolute-value power is Hermitian, so both sums reach the Hermitian branch.",
+      "nonvacuity": "At positive size A = B = I gives a repeated Hermitian spectrum whose n entries all occur in the corresponding lists.",
+      "quantifiers": "For each Hermitian input matrix, the real eigenvalue enumeration takes one value at each of the n indices and sorts the resulting list.",
+      "scope_and_credit": "The descending eigenvalue convention is Lin’s §2 definition on page 2 and applies to both matrices in Conjecture 4.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one there is only the full prefix. At size zero the bounds admit no k. At positive size k = n is included.",
+      "clause": "prefix-sum-inequalities",
+      "conclusion": "The Lean order puts the right-hand prefix sum at most the left-hand prefix sum, matching the displayed inequality.",
+      "definitions": "On each nonincreasing list the sum of List.take k gives the sum of the k largest values of that list.",
+      "dependencies": "The Lean formula uses List.take, List.sum and the real order, together with the separate equality of totals.",
+      "hypotheses": "Both inputs are descending real eigenvalue lists for Hermitian matrices on Fin n and accordingly have the same length n.",
+      "nonvacuity": "The prefix k = 1 is available in every positive dimension. The fixed three-dimensional witness uses the prefix k = 2.",
+      "quantifiers": "The prefix inequality is required for every natural k with 1 ≤ k ≤ x.length. In this target that is the range 1 through n.",
+      "scope_and_credit": "Lin gives the prefix inequalities in §2 as the weak majorization component of his ordinary majorization definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the totals are the respective sole entries. At size zero both totals equal zero by the empty sum convention.",
+      "clause": "equal-total-sums",
+      "conclusion": "The conjunct x.sum = y.sum records exactly the total equality in the usual majorization relation.",
+      "definitions": "List.sum adds all entries of each finite real list and equals the displayed sum from i = 1 through n on a list of length n.",
+      "dependencies": "Mathlib’s List.sum on real numbers computes the two totals after eigDesc has constructed the lists.",
+      "hypotheses": "The lists are finite and have equal lengths because both matrices have the original common square size.",
+      "nonvacuity": "An admissible choice with A = B makes the two spectra identical and realizes the required equality at positive size.",
+      "quantifiers": "For every pair of spectra in the statement, there is a single equality of their total sums over the entire common index range.",
+      "scope_and_credit": "The total equality is specified in Lin’s §2 on page 2 as part of the symbol used in his Conjecture 4.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent has the full positive real range, including noninteger exponents and exponents above two. The extra zero-size branch holds automatically.",
+      "clause": "ordered-majorization-conclusion",
+      "conclusion": "BA appears in the first operand and AB in the second. Majorizes requires the BA-side prefix sums to dominate the AB-side prefix sums.",
+      "definitions": "The operands are the ordered real spectra of the two Hermitian sums. Majorizes combines the bounded prefix inequalities and equality of totals.",
+      "dependencies": "The target’s eigDesc and Majorizes use Mathlib. The proof submission separately invokes the fixed upstream result.",
+      "hypotheses": "The displayed comparison is under both complex positive semidefinite hypotheses and the strict real exponent condition.",
+      "nonvacuity": "The fixed TrureTuring witness uses admissible positive semidefinite matrices of size three and exponent four.",
+      "quantifiers": "The target makes the same comparison for every common size, every admissible ordered pair of matrices and every real exponent greater than zero.",
+      "scope_and_credit": "Lin posed the exact comparison in Conjecture 4.3. The fixed TrureTuring result is the later formal disproof of that universal assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The automatically true zero-size branch extends the positive-size conjecture equivalently for every permitted exponent.",
+      "clause": "empty-dimension",
+      "conclusion": "No k satisfies 1 ≤ k ≤ 0, and the two empty lists both sum to zero. Thus their Majorizes comparison holds.",
+      "definitions": "Fin 0 has no indices. Its Hermitian eigenvalue enumeration is empty, and sorting the empty list preserves it.",
+      "dependencies": "This branch uses the standard Mathlib Fin 0 and empty list conventions with the frozen eigDesc and Majorizes definitions.",
+      "hypotheses": "The formal branch still has both positive semidefinite assumptions and the strictly positive real exponent condition.",
+      "nonvacuity": "All positive sizes remain in scope. The fixed disproof chooses size three, an admissible size in the original domain.",
+      "quantifiers": "Lean quantifies over every natural size, including zero. The paper uses the usual convention of positive-sized square matrices.",
+      "scope_and_credit": "The frozen README records the empty-matrix convention. The common positive-size statement is Lin’s conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5e380989c41f255d9328fc5e5b2eed61608dbc3d2620a92651ae35a5dcf6cd8c",
+  "repository": "lean4human/L4H-20261209-171550-1BF5-LinEigenvalueMajorization43",
+  "reviewer_operation": "site-review-h8ZsZiDD8M1KqW6ZpfZatO3nkxJSw57AuOx0Jw2cL3c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the full printed Conjecture 4.3 on page 6, the matrix absolute value definition on page 1, and the ordinary majorization and eigenvalue ordering definitions on page 2. The manuscript and Lean capture the common complex square dimension, both positive semidefinite assumptions, every positive real exponent, both correctly ordered matrix expressions, all bounded prefix inequalities and equality of total sums. The added empty dimension satisfies the comparison by the empty list convention. Conjecture 4.2 and the determinant question are separate comparisons. Lin posed the conjecture in the fixed paper, and the separate TrureTuring result supplies its formal disproof.",
+  "source_digest": "0a3c3c72973e0560cf3fd54556efb142261cdfc1b4567e441a3e29118240245d",
+  "target_id": "proposition"
+}

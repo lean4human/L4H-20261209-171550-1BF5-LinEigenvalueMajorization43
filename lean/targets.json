@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171550-1BF5-LinEigenvalueMajorization43",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge1$, every pair of complex $n\\times n$ positive semidefinite matrices $A,B$, and every real $p>0$, the eigenvalue lists satisfy\n$$\n\\lambda\\!\\left(A^2+|BA|^p\\right)\\succ\\lambda\\!\\left(A^2+|AB|^p\\right).\n$$",
+          "title": "Lin’s Conjecture 4.3 on eigenvalue majorization for positive semidefinite matrices",
+          "value": "Determines whether the majorization relation behind the proposed determinant comparison holds uniformly in the dimension and the positive real exponent."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge1$、任意一对 $n\\times n$ 复半正定矩阵 $A,B$ 以及任意实数 $p>0$，下列特征值主序关系成立\n$$\n\\lambda\\!\\left(A^2+|BA|^p\\right)\\succ\\lambda\\!\\left(A^2+|AB|^p\\right).\n$$",
+          "title": "Lin 的半正定矩阵特征值主序猜想 4.3",
+          "value": "判定论文中行列式比较所对应的特征值主序关系，是否对所有矩阵阶数和正实数指数一致成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Minghua Lin"
+        ],
+        "locator": "§4, Conjecture 4.3, p. 6 of arXiv:1604.04141v1.",
+        "path": "README.md",
+        "prior_credit": "Minghua Lin posed the conjecture. The Omega Institute’s TrureTuring project formally refuted the universal assertion using two positive semidefinite matrices in dimension 3 and exponent p = 4.",
+        "revision": "b955ab64067c6fbccad417723e73fe68567e7614",
+        "sha256": "0a3c3c72973e0560cf3fd54556efb142261cdfc1b4567e441a3e29118240245d"
+      },
+      "state": "preparing",
+      "target_digest": "1ba21ad271f35453978e452cdbd3381cab0ef1a2c48dd51159d9f697fd3b09bd"
+    }
+  }
 }

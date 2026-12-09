@@ -24,6 +24,30 @@
           "value": "判定论文中行列式比较所对应的特征值主序关系，是否对所有矩阵阶数和正实数指数一致成立。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero spectral values are admitted for positive exponents. The zero-size case has empty lists and equal zero totals, and size one uses its only prefix.",
+        "correspondence": {
+          "conclusion": "The descending spectrum of A squared plus the pth power of the absolute value of BA majorizes the corresponding spectrum for AB, with equality of totals.",
+          "correspondence": "The frozen Lean target encodes the manuscript’s common matrix size, two positivity assumptions, positive exponent, ordered CFC expressions, prefix comparisons and total equality.",
+          "definitions": "The target uses the positive square root of the conjugate transpose product, real spectral powers, descending Hermitian eigenvalue lists and ordinary majorization.",
+          "hypotheses": "Both complex square matrices have the same size and are positive semidefinite. The exponent is any strictly positive real number.",
+          "reviewer": "site-review-h8ZsZiDD8M1KqW6ZpfZatO3nkxJSw57AuOx0Jw2cL3c",
+          "scope": "The target covers the complete conjecture on page 6 with an equivalent extension to size zero. The neighboring determinant question and Conjecture 4.2 state separate claims.",
+          "source_statement": "Minghua Lin states Conjecture 4.3 in §4 on page 6 of arXiv:1604.04141v1, with the relevant definitions on pages 1 and 2."
+        },
+        "dependencies": "Target.lean imports Mathlib for finite complex matrices, Hermitian eigenvalues, positive semidefiniteness and continuous functional calculus.",
+        "domains": "Lean uses finite complex matrices indexed by Fin n, real exponents and real eigenvalue lists. It admits singular positive semidefinite matrices.",
+        "evidence": {
+          "audit_sha256": "34e65182d9f7f25464902a0b462d60cf7d1bb01bc334db2756fef334e376f98d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5e380989c41f255d9328fc5e5b2eed61608dbc3d2620a92651ae35a5dcf6cd8c"
+        },
+        "nonvacuity": "Identity and zero matrices give admissible positive-size assignments at p = 1. The fixed upstream witness gives admissible inputs in dimension three at p = 4.",
+        "preparer": "site-publication-b955ab64067c6fbccad417723e73fe68567e7614",
+        "reviewer": "site-review-h8ZsZiDD8M1KqW6ZpfZatO3nkxJSw57AuOx0Jw2cL3c",
+        "source_sha256": "0a3c3c72973e0560cf3fd54556efb142261cdfc1b4567e441a3e29118240245d",
+        "target_digest": "1ba21ad271f35453978e452cdbd3381cab0ef1a2c48dd51159d9f697fd3b09bd"
+      },
       "source": {
         "authors": [
           "Minghua Lin"
@@ -34,7 +58,7 @@
         "revision": "b955ab64067c6fbccad417723e73fe68567e7614",
         "sha256": "0a3c3c72973e0560cf3fd54556efb142261cdfc1b4567e441a3e29118240245d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1ba21ad271f35453978e452cdbd3381cab0ef1a2c48dd51159d9f697fd3b09bd"
     }
   }
